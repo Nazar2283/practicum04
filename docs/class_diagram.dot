@@ -1,0 +1,14 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="white", pad=0.22, nodesep=0.7, ranksep=0.9, splines=polyline, fontname="DejaVu Sans"];
+ node [shape=plain, fontname="DejaVu Sans", fontsize=13];
+ edge [fontname="DejaVu Sans", fontsize=11, color="#34495e", penwidth=1.3, arrowsize=0.8, labelfontsize=11, labeldistance=1.8, labelangle=30];
+ tracker [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#335879"><TR><TD BGCOLOR="#dae8f5"><B>MedicationTracker</B></TD></TR><HR/><TR><TD ALIGN="LEFT">+ patient: str<BR ALIGN="LEFT"/>− _schedules: dict<BR ALIGN="LEFT"/>− _intakes: dict</TD></TR><HR/><TR><TD ALIGN="LEFT">+ add_medication(medication, dose, first_at): MedicationSchedule<BR ALIGN="LEFT"/>+ mark_intake(code, taken_at): Intake<BR ALIGN="LEFT"/>+ next_intake(code): datetime<BR ALIGN="LEFT"/>+ history(code): tuple</TD></TR></TABLE>>];
+ schedule [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#335879"><TR><TD BGCOLOR="#dae8f5"><B>MedicationSchedule</B></TD></TR><HR/><TR><TD ALIGN="LEFT">+ medication: Medication<BR ALIGN="LEFT"/>+ dose: str<BR ALIGN="LEFT"/>+ first_at: datetime<BR ALIGN="LEFT"/><U>+ INTERVAL: timedelta = 6h</U></TD></TR></TABLE>>];
+ intake [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#335879"><TR><TD BGCOLOR="#dae8f5"><B>Intake</B></TD></TR><HR/><TR><TD ALIGN="LEFT">+ schedule: MedicationSchedule<BR ALIGN="LEFT"/>+ taken_at: datetime</TD></TR></TABLE>>];
+ med [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#335879"><TR><TD BGCOLOR="#dae8f5"><B>Medication</B></TD></TR><HR/><TR><TD ALIGN="LEFT">+ code: str<BR ALIGN="LEFT"/>+ name: str</TD></TR></TABLE>>];
+ {rank=same; schedule; intake;}
+ tracker -> schedule [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*", label="owns"];
+ tracker -> intake [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*", label="records"];
+ intake -> schedule [arrowhead=vee, taillabel="0..*", headlabel="1", label="follows", constraint=false];
+ schedule -> med [arrowhead=vee, taillabel="0..*", headlabel="1", label="describes"];
+}

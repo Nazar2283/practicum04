@@ -1,0 +1,28 @@
+classDiagram
+    class Medication {
+        +str code
+        +str name
+    }
+    class MedicationSchedule {
+        +Medication medication
+        +str dose
+        +datetime first_at
+        +timedelta INTERVAL$
+    }
+    class Intake {
+        +MedicationSchedule schedule
+        +datetime taken_at
+    }
+    class MedicationTracker {
+        +str patient
+        -dict _schedules
+        -dict _intakes
+        +add_medication(medication, dose, first_at) MedicationSchedule
+        +mark_intake(code, taken_at) Intake
+        +next_intake(code) datetime
+        +history(code) tuple
+    }
+    MedicationTracker "1" *-- "0..*" MedicationSchedule : owns
+    MedicationTracker "1" *-- "0..*" Intake : records
+    MedicationSchedule "0..*" --> "1" Medication : describes
+    Intake "0..*" --> "1" MedicationSchedule : follows
